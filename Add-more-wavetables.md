@@ -77,7 +77,10 @@ _PlayMusic:: ; e8b30
 	ld hl, MusicID
 	ld [hl], e ; song number
 	inc hl
+```
+If you have the music player on your repository, make the following change:
 
+```
 ReloadWaveform::
     ; called from the music player
 +    ; hl = (([wCurTrackWaveTable] << 4) | [wCurTrackIntensity]) << 4
@@ -85,7 +88,7 @@ ReloadWaveform::
 	ld a, [wCurTrackIntensity]
 -	and $f ; only NUM_WAVEFORMS are valid
 +	and $f
-	swap a
++	swap a
 	ld l, a
 -	ld h, 0
 -	; hl << 4
