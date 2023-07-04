@@ -1,4 +1,4 @@
-The original games have an internal database for the waveforms used by channel 3, but this "wavetable" can only has 16 slots (and 13 are being used), way too few for an aspiring Game Boy chiptune artist. This tutorial explains how to add more wavetables and new music commands to let the music engine use those extra waveforms.
+The original games have an internal database for the waveforms used by channel 3, but this "wavetable" can only has 16 slots (and 10 are being used), way too few for an aspiring Game Boy chiptune artist. This tutorial explains how to add more wavetables and new music commands to let the music engine use those extra waveforms.
 
 (Code kindly written by Rangi).
 
@@ -247,7 +247,6 @@ Next, let's edit [audio/wave_samples.asm](https://github.com/pret/pokecrystal/tr
  	dn 12,  0, 10,  9,  8,  7, 15,  5, 15, 15, 15, 14, 14, 13, 13, 12,  4,  4,  3,  3,  2,  2, 15,  1,  0,  2,  4,  6,  8, 10, 12, 14
  	dn  4,  4,  3,  3,  2,  2,  1, 15,  0,  0,  4,  6,  8, 10, 12, 14, 15,  8, 15, 14, 14, 13, 13, 12, 12, 11, 10,  9,  8,  7,  6,  5
  	dn  1,  1,  0,  0,  0,  0,  0,  8,  0,  0,  1,  3,  5,  7,  9, 10, 11,  4, 11, 10, 10,  9,  9,  8,  8,  7,  6,  5,  4,  3,  2,  1
- 	dn  2,  3,  4,  4,  5,  6,  6,  7,  8,  9,  11, 11, 12, 12, 13, 7,  7, 13, 12, 12, 11, 11,  9,  8,  7,  6,  6,  5,  4,  4,  3,  2
 ```
 
 If you want to create a new wavetable, use one of the unused labels and paste it at the end of the file with your custom waveforms.
