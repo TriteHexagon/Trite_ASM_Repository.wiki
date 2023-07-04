@@ -115,12 +115,13 @@ _PlayMusic::
 	(...)
 ```
 
+To explain what the new functions do in detail:
 
-`Music_WaveTable` is a helper function which gets the wavetbale index as an input and stores in `wCurTrackWaveTable` (we'll create it later).
+* `Music_WaveTable` is a helper function which gets the wavetbale index as an input and stores in `wCurTrackWaveTable` (we'll create it later).
  
-`Music_WaveForm` performs the tasks of two functions: changes the wavetable index by calling `MusicWaveTable` and also sets the volume envelope by calling `Music_VolumeEnvelope`.
+* `Music_WaveForm` performs the tasks of two functions: changes the wavetable index by calling `MusicWaveTable` and also sets the volume envelope by calling `Music_VolumeEnvelope`.
 
-`Music_WaveType` is similar to `Music_WaveForm`, but after changing the wavetable index it sets the note's length _and_ the volume envelope by calling `Music_NoteType`.
+* `Music_WaveType` is similar to `Music_WaveForm`, but after changing the wavetable index it sets the note's length _and_ the volume envelope by calling `Music_NoteType`.
 
 
 ## 2. Create new audio macros and variables
@@ -183,24 +184,24 @@ Remember we declared a WRAM label in the last step to store the wavetable index?
 
 Having an index for wavetables isn't useful if we don't have multiple wavetables to point to. For now, we need to create placeholder wavetables by first creating **audio/wave_tables.asm**:
 
-```
+```asm
  WaveTables:
-    dw WaveSamples
-    dw WaveSamples2
-    dw WaveSamples3
-    dw WaveSamples4
-    dw WaveSamples5
-    dw WaveSamples6
-    dw WaveSamples7
-    dw WaveSamples8
-    dw WaveSamples9
-    dw WaveSamples10
-    dw WaveSamples11
-    dw WaveSamples12
-    dw WaveSamples13
-    dw WaveSamples14
-    dw WaveSamples15
-    dw WaveSamples16
+ 	dw WaveSamples
+ 	dw WaveSamples2
+ 	dw WaveSamples3
+ 	dw WaveSamples4
+ 	dw WaveSamples5
+ 	dw WaveSamples6
+ 	dw WaveSamples7
+ 	dw WaveSamples8
+ 	dw WaveSamples9
+ 	dw WaveSamples10
+ 	dw WaveSamples11
+ 	dw WaveSamples12
+ 	dw WaveSamples13
+ 	dw WaveSamples14
+ 	dw WaveSamples15
+ 	dw WaveSamples16
 ```
 
 This is a lookup table to point to the proper wavetable we want to use by using the wavetable index stored in `wCurTrackWaveTable`. *As a side note, we can only have **up to 16 wavetables***. Don't forget to `INCLUDE` it in [audio/engine.asm](https://github.com/pret/pokecrystal/tree/master/audio/engine.asm):
@@ -218,7 +219,7 @@ This is a lookup table to point to the proper wavetable we want to use by using 
 Next, let's edit [audio/wave_samples.asm](https://github.com/pret/pokecrystal/tree/master/audio/wave_samples.asm) by adding the placeholder labels we're using in `WaveTables`:
 
 ```diff
- WaveSamples1:
+ WaveSamples:
 +WaveSamples2: 	; unused
 +WaveSamples3:	; unused
 +WaveSamples4:	; unused
