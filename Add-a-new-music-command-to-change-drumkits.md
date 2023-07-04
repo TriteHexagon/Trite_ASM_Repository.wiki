@@ -2,78 +2,66 @@ In this tutorial we'll implement a new command is called `noisesampleset`. It ba
 
 (This code was adapted from Polished Crystal)
 
-Edit **macros/scripts/audio.asm**:
+Edit [macros/scripts/audio.asm](https://github.com/pret/pokecrystal/tree/master/macros/scripts/audio.asm):
 
 ```diff
-- const unknownmusic0xf9_cmd ; $f9
-- unknownmusic0xf9: MACRO
-- 	db unknownmusic0xf9_cmd
-- ENDM
-
+-	const unknownmusic0xf9_cmd ; $f9
+-MACRO unknownmusic0xf9
+-	db unknownmusic0xf9_cmd
 +	const noisesampleset_cmd ; $f9
-+noisesampleset: MACRO
++MACRO noisesampleset
 +	db noisesampleset_cmd
 +	db \1 ; noise
-+ ENDM
-
+ ENDM
 ```
-Edit **audio/engine.asm** in these spots:
+
+Edit [audio/engine.asm](https://github.com/pret/pokecrystal/tree/master/audio/engine.asm) in these spots:
 
 ```diff
-MusicCommands:
-(...)
-	dw MusicF1 ; nothing
-	dw MusicF2 ; nothing
-	dw MusicF3 ; nothing
-	dw MusicF4 ; nothing
-	dw MusicF5 ; nothing
-	dw MusicF6 ; nothing
-	dw MusicF7 ; nothing
-	dw MusicF8 ; nothing
--       dw MusicF9 ; unused
-+       dw Music_ChangeNoiseSampleSet ; noisesampleset
-	dw Music_SetCondition ; set condition
-	dw Music_JumpIf ; jumpif
-	dw Music_Jump ; jump
-	dw Music_Loop ; loop
-	dw Music_Call ; call
-	dw Music_Ret ; return
+ MusicCommands:
+ ; entries correspond to audio constants (see macros/scripts/audio.asm)
+ 	table_width 2, MusicCommands
+	(...)
+ 	dw MusicF1 ; nothing
+ 	dw MusicF2 ; nothing
+ 	dw MusicF3 ; nothing
+ 	dw MusicF4 ; nothing
+ 	dw MusicF5 ; nothing
+ 	dw MusicF6 ; nothing
+ 	dw MusicF7 ; nothing
+ 	dw MusicF8 ; nothing
+-	dw MusicF9 ; unused
++	dw Music_ChangeNoiseSampleSet
+ 	dw Music_SetCondition
+ 	dw Music_JumpIf
+ 	dw Music_Jump
+ 	dw Music_Loop
+ 	dw Music_Call
+ 	dw Music_Ret
+ 	assert_table_length $100 - FIRST_MUSIC_CMD
 
-_PlayMusic::
-(...)
-.loop
-; start playing channels
-	push af
-	call LoadChannel
-	call StartChannel
-	pop af
-	dec a
-	jr nz, .loop
-	xor a
--	ld [wUnusedMusicF9Flag], a
-	ld [wChannel1JumpCondition], a
-	ld [wChannel2JumpCondition], a
+ (...)
 
-(...)
 -MusicF9:
+-; unused
 -; sets some flag
--; seems to be unused
 -; params: 0
 -	ld a, TRUE
 -	ld [wUnusedMusicF9Flag], a
 -	ret
-(...)
+ (...)
 
-Music_ToggleNoise: ; e893b
-(...)
-.on
-	; turn noise sampling on
-	set SOUND_NOISE, [hl]
+ Music_ToggleNoise:
+ ; toggle music noise sampling
+ ; can't be used as a straight toggle since the param is not read from on->off 
+ (...)
+ .on
+ 	; turn noise sampling on
+ 	set SOUND_NOISE, [hl]
 +Music_ChangeNoiseSampleSet:
-	call GetMusicByte
-	ld [MusicNoiseSampleSet], a
-	ret
-
+ 	call GetMusicByte
+ 	ld [wMusicNoiseSampleSet], a
+ 	ret
 ```
 
 That's pretty much it! We are just removing an unused music command and replacing it with our new one, which reuses a piece of code from `Music_ToggleNoise` that already exists.
