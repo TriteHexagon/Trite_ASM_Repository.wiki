@@ -1,4 +1,4 @@
-The original games have an internal database for the waveforms used by channel 3, but this "wavetable" can only has 16 slots (and 10 are being used), way too few for an aspiring Game Boy chiptune artist. This tutorial explains how to add more wavetables and new music commands to let the music engine use those extra waveforms.
+The original games have an internal database for the waveforms used by channel 3, but this "wavetable" can only have up to 16 slots (and 10 are being used), way too few for an aspiring Game Boy chiptune artist. This tutorial explains how to add more wavetables and new music commands to let the music engine use those extra waveforms.
 
 (Code kindly written by Rangi).
 
@@ -12,7 +12,7 @@ The original games have an internal database for the waveforms used by channel 3
 
 ## 1. Create new music commands
 
-Our first step is to create new music commands to allow us to change wavetables on the fly while also adjusting the noetype and volume envelope. For that, let's edit [audio/engine.asm](https://github.com/pret/pokecrystal/tree/master/audio/engine.asm):
+Our first step is to create new music commands to allow us to change wavetables on the fly while also adjusting the notetype and volume envelope. For that, let's edit [audio/engine.asm](https://github.com/pret/pokecrystal/tree/master/audio/engine.asm):
 
 ```diff
  MusicCommands:
@@ -117,7 +117,7 @@ _PlayMusic::
 
 To explain what the new functions do in detail:
 
-* `Music_WaveTable` is a helper function which gets the wavetbale index as an input and stores in `wCurTrackWaveTable` (we'll create it later).
+* `Music_WaveTable` is a helper function which gets the wavetbale index as an input and stores it in `wCurTrackWaveTable` (we'll create the variable later).
  
 * `Music_WaveForm` performs the tasks of two functions: changes the wavetable index by calling `MusicWaveTable` and also sets the volume envelope by calling `Music_VolumeEnvelope`.
 
@@ -254,7 +254,7 @@ If you want to create a new wavetable, use one of the unused labels and paste it
 
 ## 4. Add new code to read multiple wavetables
 
-We have functions to load a wavetable index in a WRAM variable while also adjusting the note length and volume envelope, and also a lookup table to point to the desired table, but not a way to read the index and switch to a new wavetable. As our last step, we'll solve it by going back to [audio/engine.asm](https://github.com/pret/pokecrystal/tree/master/audio/engine.asm):
+We have functions to load a wavetable index in a WRAM variable while also adjusting the note length and volume envelope, and also a lookup table to point to the desired wavetable, but not a way to read the index and switch to a new wavetable. As our last step, we'll solve it by going back to [audio/engine.asm](https://github.com/pret/pokecrystal/tree/master/audio/engine.asm):
 
 ```diff
  UpdateChannels:
