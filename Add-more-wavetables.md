@@ -117,7 +117,7 @@ _PlayMusic::
 
 To explain what the new functions do in detail:
 
-* `Music_WaveTable` is a helper function which gets the wavetbale index as an input and stores it in `wCurTrackWaveTable` (we'll create the variable later).
+* `Music_WaveTable` is a helper function which gets the wavetable index as an input and stores it in `wCurTrackWaveTable` (we'll create the variable later).
  
 * `Music_WaveForm` performs the tasks of two functions: changes the wavetable index by calling `MusicWaveTable` and also sets the volume envelope by calling `Music_VolumeEnvelope`.
 
